@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFH HUB | PERCSPLOIT EDITION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+        }
+
+        /* Pure CSS 3D Software Box Engine (Ref: image_23.png - image_26.png) */
+        .box-container {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+        }
+        .software-box {
+            position: relative;
+            width: 110px;
+            height: 165px;
+            transform-style: preserve-3d;
+            transform: rotateY(-20deg) rotateX(10deg);
+            transition: transform 0.5s ease;
+        }
+        .box-container:hover .software-box {
+            transform: rotateY(-10deg) rotateX(5deg) scale(1.05);
+        }
+        .box-face {
+            position: absolute;
+            background-size: cover;
+            background-position: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+        .box-front {
+            width: 110px;
+            height: 165px;
+            transform: translateZ(15px);
+            border-left: 1px solid rgba(255,255,255,0.2);
+            background-color: #1a1a1a;
+        }
+        .box-left {
+            width: 30px;
+            height: 165px;
+            transform: rotateY(-90deg) translateZ(15px);
+            background: #111111;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box-spine-text {
+            transform: rotate(-90deg);
+            white-space: nowrap;
+            color: #fff;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        /* Drop shadow under the 3D package */
+        .box-shadow-floor {
+            position: absolute;
+            width: 120px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            filter: blur(8px);
+            transform: rotateX(90deg) translateZ(-90px) translateY(10px);
+            border-radius: 50%;
+        }
+
+        /* Smooth scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-gray-200 antialiased selection:bg-purple-600 selection:text-white">
+
+    <!-- PERCSPLOIT STYLE NAVIGATION BAR (Ref: image_19.png) -->
+    <nav class="sticky top-0 z-50 w-full bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-900 py-4 px-4 sm:px-8 flex items-center justify-between">
+        <div class="flex items-center space-x-8">
+            <span class="text-lg font-extrabold text-white tracking-wider uppercase bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">PERCSPLOIT</span>
+            <div class="hidden md:flex items-center space-x-6 text-xs font-medium text-zinc-400">
+                <a href="#" class="text-white font-semibold">Home</a>
+                <a href="#store-grid" class="hover:text-white transition">Features</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <a href="https://discord.gg/PWdDxWkZA" target="_blank" class="p-2 text-zinc-400 hover:text-white transition text-sm">
+                <i class="fa-brands fa-discord"></i>
+            </a>
+            <button class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- HUB HEADER BANNER -->
+    <header class="text-center max-w-2xl mx-auto pt-12 pb-4 px-4">
+        <div class="inline-flex items-center space-x-1.5 bg-purple-950/40 border border-purple-800/40 rounded-full px-3 py-1 text-[10px] font-semibold text-purple-400 mb-4 shadow-sm">
+            <i class="fa-solid fa-star text-[8px]"></i> <span>Best Sellers</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-2">Our Products</h1>
+        <p class="text-zinc-400 text-xs sm:text-sm">Our most popular features, built with high security and updated continually.</p>
+    </header>
+
+    <!-- CATEGORY FILTER TABS (Ref: image_21.png) -->
+    <div class="w-full flex justify-center space-x-1 py-4 border-b border-zinc-900/60 mb-10 px-4">
+        <button onclick="switchCategory('all')" id="tab-all" class="text-xs font-bold px-4 py-2 rounded-lg bg-zinc-800 text-white transition">All games</button>
+        <button onclick="switchCategory('cash')" id="tab-cash" class="text-xs font-bold px-4 py-2 rounded-lg text-zinc-400 hover:text-white transition">Hood Cash</button>
+        <button onclick="switchCategory('script')" id="tab-script" class="text-xs font-bold px-4 py-2 rounded-lg text-zinc-400 hover:text-white transition">Scripts</button>
+        <button onclick="switchCategory('rank')" id="tab-rank" class="text-xs font-bold px-4 py-2 rounded-lg text-zinc-400 hover:text-white transition">Ranks</button>
+    </div>
+
+    <!-- MAIN EXPLOIT CATALOG GRID (Ref: image_23.png) -->
+    <main class="max-w-4xl mx-auto px-4 pb-24" id="store-grid">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+            <!-- CARD 1: THA BRONX CASH -->
+            <div class="bg-[#121216] border border-zinc-900 rounded-2xl overflow-hidden p-3 flex flex-col justify-between item-node cash">
+                <div>
+                    <!-- Bright Purple Box Container Backdrop Viewport -->
+                    <div class="w-full bg-gradient-to-b from-purple-600 to-purple-800 rounded-xl relative overflow-hidden box-container">
+                        <div class="box-shadow-floor"></div>
+                        <!-- 3D Box Construction -->
+                        <div class="software-box">
+                            <div class="box-face box-front flex flex-col justify-between p-2.5">
+                                <span class="text-[7px] text-zinc-400 font-bold tracking-widest uppercase">DFH MODULE</span>
+                                <div class="my-auto text-center">
+                                    <i class="fa-solid fa-city text-white text-xl opacity-40 mb-1"></i>
+                                    <p class="text-[9px] font-black text-white uppercase tracking-wide">THE BRONX</p>
+                                </div>
+                                <span class="text-[6px] text-emerald-400 font-mono font-bold">1,000,000 CASH</span>
+                            </div>
+                            <div class="box-face box-left">
+                                <div class="box-spine-text">THA BRONX PACK</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metadata Info Grid -->
+                    <div class="p-3 text-left">
+                        <h3 class="text-white font-bold text-base tracking-tight">Tha Bronx Cash</h3>
+                        <p class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider mt-1">FEATURE INCLUDE</p>
+                        <p class="text-xs text-zinc-300 font-medium mt-0.5"><i class="fa-solid fa-circle-check text-purple-400 mr-1.5 text-[10px]"></i> 1 Million Cash Instantly Injected</p>
+                    </div>
+                </div>
+                <div class="p-3 pt-0 text-left">
+                    <span class="text-[9px] font-bold text-zinc-500 block uppercase">STARTING AT</span>
+                    <div class="flex items-center justify-between mt-0.5">
+                        <span class="text-lg font-black text-white">$5.00</span>
+                        <a href="https://cash.app/$grabba6745" target="_blank" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl hover:opacity-90 shadow-md flex items-center transition">
+                            Buy Now <i class="fa-solid fa-bag-shopping ml-2 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: FIGHT FOR NY CASH -->
+            <div class="bg-[#121216] border border-zinc-900 rounded-2xl overflow-hidden p-3 flex flex-col justify-between item-node cash">
+                <div>
+                    <!-- Bright Purple Box Container Backdrop Viewport -->
+                    <div class="w-full bg-gradient-to-b from-purple-600 to-purple-800 rounded-xl relative overflow-hidden box-container">
+                        <div class="box-shadow-floor"></div>
+                        <!-- 3D Box Construction -->
+                        <div class="software-box">
+                            <div class="box-face box-front flex flex-col justify-between p-2.5">
+                                <span class="text-[7px] text-zinc-400 font-bold tracking-widest uppercase">DFH MODULE</span>
+                                <div class="my-auto text-center">
+                                    <i class="fa-solid fa-hand-fist text-white text-xl opacity-40 mb-1"></i>
+                                    <p class="text-[9px] font-black text-white uppercase tracking-wide">FIGHT FOR NY</p>
+                                </div>
+                                <span class="text-[6px] text-emerald-400 font-mono font-bold">1,000,000 CASH</span>
+                            </div>
+                            <div class="box-face box-left">
+                                <div class="box-spine-text">FIGHT FOR NY</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metadata Info Grid -->
+                    <div class="p-3 text-left">
+                        <h3 class="text-white font-bold text-base tracking-tight">Fight For NY Cash</h3>
+                        <p class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider mt-1">FEATURE INCLUDE</p>
+                        <p class="text-xs text-zinc-300 font-medium mt-0.5"><i class="fa-solid fa-circle-check text-purple-400 mr-1.5 text-[10px]"></i> 1 Million Cash Instantly Injected</p>
+                    </div>
+                </div>
+                <div class="p-3 pt-0 text-left">
+                    <span class="text-[9px] font-bold text-zinc-500 block uppercase">STARTING AT</span>
+                    <div class="flex items-center justify-between mt-0.5">
+                        <span class="text-lg font-black text-white">$6.00</span>
+                        <a href="https://cash.app/$grabba6745" target="_blank" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl hover:opacity-90 shadow-md flex items-center transition">
+                            Buy Now <i class="fa-solid fa-bag-shopping ml-2 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: PREMIUM SCRIPT CORE -->
+            <div class="bg-[#121216] border border-zinc-900 rounded-2xl overflow-hidden p-3 flex flex-col justify-between item-node script">
+                <div>
+                    <!-- Bright Purple Box Container Backdrop Viewport -->
+                    <div class="w-full bg-gradient-to-b from-purple-600 to-purple-800 rounded-xl relative overflow-hidden box-container">
+                        <div class="box-shadow-floor"></div>
+                        <!-- 3D Box Construction -->
+                        <div class="software-box">
+                            <div class="box-face box-front flex flex-col justify-between p-2.5">
+                                <span class="text-[7px] text-zinc-400 font-bold tracking-widest uppercase">LUA EXECUTOR</span>
+                                <div class="my-auto text-center">
+                                    <i class="fa-solid fa-code text-white text-xl opacity-40 mb-1"></i>
+                                    <p class="text-[9px] font-black text-white uppercase tracking-wide">CORE SCRIPT</p>
+                                </div>
+                                <span class="text-[6px] text-purple-300 font-mono font-bold">BYPASS LOADED</span>
+                            </div>
+                            <div class="box-face box-left">
+                                <div class="box-spine-text">PREMIUM UTILITY</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metadata Info Grid -->
+                    <div class="p-3 text-left">
+                        <h3 class="text-white font-bold text-base tracking-tight">Premium Script Core</h3>
+                        <p class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider mt-1">RESOURCES</p>
+                        <p class="text-xs text-zinc-300 font-medium mt-0.5"><i class="fa-solid fa-bolt text-purple-400 mr-1.5 text-[10px]"></i> Universal Anti-Cheat Bypass Methods</p>
+                    </div>
+                </div>
+                <div class="p-3 pt-0 text-left">
+                    <span class="text-[9px] font-bold text-zinc-500 block uppercase">STARTING AT</span>
+                    <div class="flex items-center justify-between mt-0.5">
+                        <span class="text-lg font-black text-white">$5.00</span>
+                        <a href="https://cash.app/$grabba6745" target="_blank" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl hover:opacity-90 shadow-md flex items-center transition">
+                            Buy Now <i class="fa-solid fa-bag-shopping ml-2 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: KNOWN RANK CARD -->
+            <div class="bg-[#121216] border border-zinc-900 rounded-2xl overflow-hidden p-3 flex flex-col justify-between item-node rank">
+                <div>
+                    <!-- Bright Purple Box Container Backdrop Viewport -->
+                    <div class="w-full bg-gradient-to-b from-purple-600 to-purple-800 rounded-xl relative overflow-hidden box-container">
+                        <div class="box-shadow-floor"></div>
+                        <!-- 3D Box Construction -->
+                        <div class="software-box">
+                            <div class="box-face box-front flex flex-col justify-between p-2.5">
+                                <span class="text-[7px] text-zinc-400 font-bold tracking-widest uppercase">RANK IDENT</span>
+                                <div class="my-auto text-center">
+                                    <i class="fa-solid fa-id-card text-white text-xl opacity-40 mb-1"></i>
+                                    <p class="text-[9px] font-black text-white uppercase tracking-wide">KNOWN IDENTITY</p>
+                                </div>
+                                <span class="text-[6px] text-purple-300 font-mono font-bold">DATABASE TIED</span>
+                            </div>
+                            <div class="box-face box-left">
+                                <div class="box-spine-text">KNOWN ACCESS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metadata Info Grid -->
+                    <div class="p-3 text-left">
+                        <h3 class="text-white font-bold text-base tracking-tight">Known Rank Card</h3>
+                        <p class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider mt-1">PRIVILEGES</p>
+                        <p class="text-xs text-zinc-300 font-medium mt-0.5"><i class="fa-solid fa-shield text-purple-400 mr-1.5 text-[10px]"></i> Authorized Identity Security Clearance</p>
+                    </div>
+                </div>
+                <div class="p-3 pt-0 text-left">
+                    <span class="text-[9px] font-bold text-zinc-500 block uppercase">STARTING AT</span>
+                    <div class="flex items-center justify-between mt-0.5">
+                        <span class="text-lg font-black text-white">$1.00</span>
+                        <a href="https://cash.app/$Rjones006" target="_blank" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl hover:opacity-90 shadow-md flex items-center transition">
+                            Buy Now <i class="fa-solid fa-bag-shopping ml-2 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: TRUSTED RANK CARD -->
+            <div class="bg-[#121216] border border-zinc-900 rounded-2xl overflow-hidden p-3 flex flex-col justify-between item-node rank">
+                <div>
+                    <!-- Bright Purple Box Container Backdrop Viewport -->
+                    <div class="w-full bg-gradient-to-b from-purple-600 to-purple-800 rounded-xl relative overflow-hidden box-container">
+                        <div class="box-shadow-floor"></div>
+                        <!-- 3D Box Construction -->
+                        <div class="software-box">
+                            <div class="box-face box-front flex flex-col justify-between p-2.5">
+                                <span class="text-[7px] text-zinc-400 font-bold tracking-widest uppercase">RANK IDENT</span>
+                                <div class="my-auto text-center">
+                                    <i class="fa-solid fa-crown text-white text-xl opacity-40 mb-1"></i>
+                                    <p class="text-[9px] font-black text-white uppercase tracking-wide">TRUSTED IDENTITY</p>
+                                </div>
+                                <span class="text-[6px] text-purple-300 font-mono font-bold">VIP ASSIGNMENT</span>
+                            </div>
+                            <div class="box-face box-left">
+                                <div class="box-spine-text">TRUSTED NETWORK</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metadata Info Grid -->
+                    <div class="p-3 text-left">
+                        <h3 class="text-white font-bold text-base tracking-tight">Trusted Rank Card</h3>
+                        <p class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider mt-1">PRIVILEGES</p>
+                        <p class="text-xs text-zinc-300 font-medium mt-0.5"><i class="fa-solid fa-star text-purple-400 mr-1.5 text-[10px]"></i> High-Priority Admin Client Credentials</p>
+                    </div>
+                </div>
+                <div class="p-3 pt-0 text-left">
+                    <span class="text-[9px] font-bold text-zinc-500 block uppercase">STARTING AT</span>
+                    <div class="flex items-center justify-between mt-0.5">
+                        <span class="text-lg font-black text-white">$2.00</span>
+                        <a href="https://cash.app/$grabba6745" target="_blank" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl hover:opacity-90 shadow-md flex items-center transition">
+                            Buy Now <i class="fa-solid fa-bag-shopping ml-2 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- HUB FOOTER ACCENT -->
+    <footer class="w-full border-t border-zinc-950 bg-[#060608] py-8 text-center text-xs font-medium text-zinc-600">
+        <p>PERCSPLOIT DISTRIBUTION PLATFORM &copy; 2026. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- INTERACTIVE TAB FILTER LOGIC ENGINE -->
+    <script>
+        function switchCategory(chosenGroup) {
+            const products = document.querySelectorAll('.item-node');
+            const navigationKeys = ['all', 'cash', 'script', 'rank'];
+            
+            navigationKeys.forEach(key => {
+                const triggerTab = document.getElementById(`tab-${key}`);
+                if (key === chosenGroup) {
+                    triggerTab.classList.add('bg-zinc-800', 'text-white');
+                    triggerTab.classList.remove('text-zinc-400');
+                } else {
+                    triggerTab.classList.remove('bg-zinc-800', 'text-white');
+                    triggerTab.classList.add('text-zinc-400');
+                }
+            });
+
+            products.forEach(boxCard => {
+                if (chosenGroup === 'all' || boxCard.classList.contains(chosenGroup)) {
+                    boxCard.style.display = 'flex';
+                } else {
+                    boxCard.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
